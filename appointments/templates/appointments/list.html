@@ -1,0 +1,15 @@
+{% for appt in appointments %}
+  <p>{{ appt.patient.name }} with {{ appt.doctor.name }} at {{ appt.time }}</p>
+  {% if not appt.checked_in %}
+    <form method="post" action="{% url 'check_in' appt.id %}">
+      {% csrf_token %}
+      <button type="submit">Check In</button>
+    </form>
+  {% else %}
+    <p>✅ Checked In</p>
+  {% endif %}
+{% endfor %}
+<h2>Upcoming Appointments</h2>
+{% for appt in appointments %}
+  <p>{{ appt.patient.name }} with {{ appt.doctor.name }} at {{ appt.time }}</p>
+{% endfor %}
